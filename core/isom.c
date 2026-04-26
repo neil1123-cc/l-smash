@@ -122,7 +122,7 @@ isom_tfra_t *isom_get_tfra( isom_mfra_t *mfra, uint32_t track_ID )
 static int isom_add_elst_entry( isom_elst_t *elst, uint64_t segment_duration, int64_t media_time, int32_t media_rate )
 {
     assert( LSMASH_IS_EXISTING_BOX( elst->file ) );
-    isom_elst_entry_t *data = lsmash_malloc( sizeof(isom_elst_entry_t) );
+    isom_elst_entry_t *data = calloc(1, sizeof(isom_elst_entry_t) );
     if( !data )
         return LSMASH_ERR_MEMORY_ALLOC;
     data->segment_duration = segment_duration;
